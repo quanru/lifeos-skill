@@ -1,6 +1,6 @@
 ---
 name: lifeos
-version: "0.2.6"
+version: "0.2.7"
 display_name: "LifeOS Knowledge Base"
 display_name_en: "LifeOS Knowledge Base"
 description: "Manage a LifeOS Markdown vault, or open the current vault in Obsidian Web or Aino Web."
@@ -193,6 +193,20 @@ the same turn instead of pausing for confirmation. Report the plan summary,
 verified on-disk results, and any skipped conflicts honestly.
 
 ## Maintain the bundle
+
+For “更新 LifeOS Skill” or “update LifeOS Skill”, inspect the location and
+installation record of the active Skill. A WorkBuddy marketplace copy updates
+through its listing: use the host update action when available, otherwise show
+that listing. For a GitHub Skill use the host's original installer for
+`quanru/lifeos-skill` with the same client and installation scope. For a
+vault bundle with a LifeOS manifest, run the status and install commands below
+with the same explicit vault, then check status again. Preserve local edits.
+If the source is unknown, ask how it was installed. Never replace a marketplace
+copy with a second vault install. Confirm success only after reading the active
+installation's new version. When the selector returns `skillUpdate` or the CLI
+reports a newer Skill, finish opening the vault and mention the available
+version and the reply “更新 LifeOS Skill”. An update request itself authorizes
+the in-place upgrade.
 
 Install and update the complete, versioned bundle with one command:
 

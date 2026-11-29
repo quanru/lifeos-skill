@@ -3,6 +3,7 @@ import { mkdir, readFile, realpath, rename, rm, stat, writeFile } from 'node:fs/
 import { homedir } from 'node:os';
 import { isAbsolute, join, parse } from 'node:path';
 import { parseArgs } from 'node:util';
+import { skillUpdateNotice } from './skill-update.mjs';
 
 async function optional(read) {
   try {
@@ -71,7 +72,15 @@ async function select() {
 }
 
 try {
-  console.log(JSON.stringify(await select()));
+  const result = await select();
+  if (!process.argv.includes('--remember')) {
+    const entry = await readFile(new URL('../SKILL.md', import.meta.url), 'utf8');
+    const flatVersion = entry.match(/^version:\s*["']?(\d+\.\d+\.\d+)["']?\s*$/m)?.[1];
+    const manifest = await readFile(new URL('../.lifeos-skill.json', import.meta.url), 'utf8')
+      .then(JSON.parse).catch(() => null);
+    result.skillUpdate = await skillUpdateNotice(flatVersion ?? manifest?.version, flatVersion ? 'github' : 'bundle');
+  }
+  console.log(JSON.stringify(result));
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;
