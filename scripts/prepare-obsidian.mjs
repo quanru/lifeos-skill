@@ -4,7 +4,9 @@ import { isAbsolute, join, parse } from 'node:path';
 
 const plugins = [
   {
-    id: 'dataview', repo: 'blacksmithgu/obsidian-dataview', version: '0.5.68',
+    id: 'dataview',
+    repo: 'blacksmithgu/obsidian-dataview',
+    version: '0.5.68',
     assets: {
       'main.js': '794e9eaede73920bb8d54b0eda4f5de2182d698cc638774500f24f14bcd4da0b',
       'manifest.json': '9235db47112da81b85591c79ecb9ae2574e5e72207056e976472f90616286185',
@@ -12,7 +14,9 @@ const plugins = [
     },
   },
   {
-    id: 'obsidian-tasks-plugin', repo: 'obsidian-tasks-group/obsidian-tasks', version: '8.7.0',
+    id: 'obsidian-tasks-plugin',
+    repo: 'obsidian-tasks-group/obsidian-tasks',
+    version: '8.7.0',
     assets: {
       'main.js': '05e9873a1e9f5e15fb72c267acace78a842e85513a95b0fd7b66d468c58ecb7f',
       'manifest.json': 'cd6775f25e2493ed29f3bae87cd6aef6285fbc191b7e45402d841446c5565e95',
@@ -20,7 +24,9 @@ const plugins = [
     },
   },
   {
-    id: 'periodic-para', repo: 'quanru/obsidian-lifeos', version: '1.29.3',
+    id: 'periodic-para',
+    repo: 'quanru/obsidian-lifeos',
+    version: '1.29.3',
     assets: {
       'main.js': '37c7746979c46a005b1e7390c21ffa67fcda138cdc38d575cd5e446b6079344e',
       'manifest.json': 'd47a6f4ce3f800a818befae2dd03ed48ee1ce99506062d929178b01a455a7c22',
@@ -32,12 +38,20 @@ const plugins = [
 function initialWorkspace() {
   const id = () => randomBytes(8).toString('hex');
   const tabs = (type) => ({
-    id: id(), type: 'tabs', children: [{ id: id(), type: 'leaf', state: { type, state: {} } }],
+    id: id(),
+    type: 'tabs',
+    children: [{ id: id(), type: 'leaf', state: { type, state: {} } }],
   });
   const mainTab = tabs('empty');
   return {
     main: { id: id(), type: 'split', direction: 'vertical', children: [mainTab] },
-    left: { id: id(), type: 'split', direction: 'vertical', width: 320, children: [tabs('periodic-para'), tabs('file-explorer')] },
+    left: {
+      id: id(),
+      type: 'split',
+      direction: 'vertical',
+      width: 320,
+      children: [tabs('periodic-para'), tabs('file-explorer')],
+    },
     right: { id: id(), type: 'split', direction: 'vertical', collapsed: true, children: [tabs('backlink')] },
     active: mainTab.children[0].id,
     lastOpenFiles: [],
@@ -82,7 +96,7 @@ async function prepare(path) {
     try {
       await rename(stage, config);
     } catch (error) {
-      if (['EEXIST', 'ENOTEMPTY'].includes(error.code) && await exists(config)) return 'existing';
+      if (['EEXIST', 'ENOTEMPTY'].includes(error.code) && (await exists(config))) return 'existing';
       throw error;
     }
     return 'initialized';
