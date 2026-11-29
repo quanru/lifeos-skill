@@ -13,6 +13,7 @@ load only the domain needed for each request.
 
 ## Use it with LifeOS
 
+- **Open-source repository & issues:** [github.com/quanru/lifeos-skill](https://github.com/quanru/lifeos-skill) ([Issues](https://github.com/quanru/lifeos-skill/issues))
 - **In Obsidian:** follow the [LifeOS Skill guide](https://lifeos.md/zh/guide/ai-integration/lifeos-skill).
 - **In Aino:** follow the [Aino LifeOS Skill guide](https://aino.md/zh/guide/ai/lifeos-skill.html).
 

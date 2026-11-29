@@ -2,7 +2,7 @@
 
 # aino-desktop / periodic
 
-配置契约：`a8d4bbff2dcf589348ac10baa32789e5aae4f93d2bd8a00e64523cb9d7481ba5`。运行时来源和生效状态请用 `config explain` / `config verify` 查询。
+配置契约：`2ddc5665f8308454bee4b2eaafeaed6cd3e12198e223efdccaa4f433c12094c5`。运行时来源和生效状态请用 `config explain` / `config verify` 查询。
 
 ## weekStart
 

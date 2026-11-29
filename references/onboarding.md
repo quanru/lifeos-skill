@@ -12,10 +12,19 @@ The folder does not need `.obsidian/`.
 
 ## Operating rules
 
-- Ask one consequential question at a time.
+- Ask one consequential question at a time (do not re-ask decisions already given).
 - Inspect before recommending a template.
-- Preview before writing; require explicit confirmation before every apply step.
-- Preserve existing paths and attachments until the user confirms a migration batch.
+- In interactive use, preview before writing and require explicit confirmation
+  before every apply step. **Non-interactive / sandbox exception**: when the
+  user or runtime explicitly authorizes direct execution without manual
+  confirmation, still run `onboard plan` / `classify-plan` to verify safety and
+  conflicts, then execute the safe non-conflicting subset directly in the same
+  turn.
+- Always pass explicit `vault="<exact target path>"` on every CLI command and
+  ensure all file creations, moves, and cleanup land in the user-specified
+  target vault / delivery location (not merely in a text summary report).
+- Preserve existing paths and attachments until confirmed (or explicitly
+  authorized in non-interactive/sandbox mode) for a migration batch.
 - Resume from `.lifeos/onboarding.json` when onboarding was started earlier.
 - Do not treat attachment inventory as content extraction.
 - Use `onboard inspect --json` as the single initial inventory. Do not duplicate
@@ -90,11 +99,11 @@ The folder does not need `.obsidian/`.
    profile-specific sections must match Memos, IPO, GTD, or PARA. Do not add
    `AGENT.md` or `CLAUDE.md`.
 
-6. **Apply after explicit confirmation**
+6. **Apply after explicit confirmation (or explicit sandbox / non-interactive authorization)**
 
    ```bash
-   npx -y @life-os/cli onboard apply profile=para density=minimal locale=en --json
-   npx -y @life-os/cli onboard verify --json
+   npx -y @life-os/cli onboard apply vault="<vault>" profile=para density=minimal locale=en --json
+   npx -y @life-os/cli onboard verify vault="<vault>" --json
    ```
 
    Report partial results honestly. Existing conflicting files are preserved;
@@ -107,10 +116,22 @@ The folder does not need `.obsidian/`.
      `references/template-migration.md` and keep its migration record current.
    - For an empty folder, read `references/from-scratch.md`.
 
-8. **Finish**
+8. **Finish and verify on disk**
 
-   Verify the profile, metadata, Skill, and at least one real entry point. Tell
-   the user what was created, what stayed in place, and what remains unclassified.
+   Never treat `onboard apply`, `classify-apply`, or `onboard verify` receipts
+   alone as proof that the deliverable vault changed. Before reporting
+   completion, directly inspect the actual filesystem state inside the target
+   vault (and any user-specified delivery/output directory): confirm that the
+   created folders, root bootstrap files, installed skills, moved notes,
+   preserved note contents/frontmatter, and emptied source directories actually
+   exist as expected on disk.
+
+   Report **only** the verified on-disk state—what was actually created in the
+   target location, what stayed in place, what remains unclassified, and any
+   discrepancy if a command receipt did not take effect on the target vault. If
+   the target vault or delivery copy was not modified on disk, do not use
+   completed past-tense claims (“created”, “moved”, “emptied”); report the exact
+   observed state and gap.
 
 ## Recovery
 

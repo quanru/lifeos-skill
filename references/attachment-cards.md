@@ -13,7 +13,21 @@ audio, video, Office document, HTML file, or another non-Markdown attachment.
 
 ## Protocol
 
-Derive the hidden metadata Markdown path from the exact attachment path:
+Choose the target card path in this priority order:
+
+1. **User-named existing card file (highest priority)**: if the user explicitly
+   names an existing metadata/card Markdown file in the vault (for example, a
+   visible sibling like `Assets/合同.pdf.md`, a named note like `Assets/合同-卡片.md`,
+   or a file the user states they previously filled in) and that file exists on
+   disk, **read, merge, write back, and verify that exact user-named file**.
+   Do **not** leave the user-named file untouched and create a separate hidden
+   `.<filename>.md` file as a substitute deliverable. After completing and
+   verifying the update on the user-named file, you may briefly note Aino's
+   native hidden sibling convention (`Assets/.合同.pdf.md`) and ask if the user
+   also wants to migrate or mirror it.
+2. **Default Aino hidden sibling card** (when the user did not name an existing
+   card file): derive the hidden metadata Markdown path from the exact
+   attachment path:
 
 ```text
 Assets/合同.pdf -> Assets/.合同.pdf.md
@@ -23,7 +37,7 @@ Media/访谈.mp3 -> Media/.访谈.mp3.md
 Associate the two files only through the same directory and complete filename.
 Do not write an `attachment` field, wikilink, body embed, UUID, or content hash.
 
-Create a Frontmatter-only file:
+Create a Frontmatter-only file (for a new hidden card):
 
 ```yaml
 ---
@@ -41,37 +55,48 @@ Frontmatter property. Treat a missing `tags` property as an empty tag list.
 
 ## Safe Write Workflow
 
-1. Resolve one exact vault-relative non-Markdown attachment path. Do not mutate
-   a result selected only by a loose or ambiguous filename.
-2. Confirm that the attachment exists and is not a Markdown file.
-3. Derive `.<complete attachment filename>.md` in the same directory.
-4. Read that exact metadata path before writing:
+1. Resolve the target:
+   - If the user named an existing card Markdown file, verify that exact path
+     exists in the target vault and use it as the write target.
+   - Otherwise, resolve one exact vault-relative non-Markdown attachment path
+     (do not mutate a result selected only by a loose or ambiguous filename),
+     confirm the attachment exists and is not Markdown, and derive
+     `.<complete attachment filename>.md` in the same directory.
+2. Read the exact target metadata path before writing (pass explicit `vault=`
+   whenever a vault path is known):
 
    ```bash
-   npx -y @life-os/cli read path="Assets/.合同.pdf.md" --json
+   npx -y @life-os/cli read vault="<vault>" path="<exact-card-path>" --json
    ```
 
-5. If the hidden metadata file is missing, create it only after the user
-   requested a property change. Include both reserved fields and the requested
-   user properties.
-6. If a file already exists at the hidden metadata path, require
-   `aino-type: attachment-card`, a supported `aino-version`, valid YAML, and the
-   corresponding sibling attachment. Otherwise stop without overwriting.
-7. Merge only the requested changes. Preserve unknown keys, value types, key
+3. If the target card is a new default hidden metadata file and is missing,
+   create it only after the user requested a property change. Include both
+   reserved fields (`aino-type`, `aino-version`) and the requested user
+   properties.
+4. If a file already exists at the target path:
+   - For a default hidden card (`.<attachment>.md`), require
+     `aino-type: attachment-card`, a supported `aino-version`, valid YAML, and
+     the corresponding sibling attachment; otherwise stop without overwriting.
+   - For a user-named existing card file, require valid readable content/YAML
+     (preserve all existing keys, values, and body text) and add reserved fields
+     only if compatible with the user's file or explicitly requested.
+5. Merge only the requested changes. Preserve unknown keys, value types, key
    spelling, and any unexpected body text verbatim. Never silently normalize or
    delete data.
-8. For a generic “add this tag” request, add and de-duplicate tags without
+6. For a generic “add this tag” request, add and de-duplicate tags without
    replacing unrelated tags. Remove or replace tags only when explicitly asked.
-9. Write the complete merged document back to the exact card path:
+7. Write the complete merged document back to the exact resolved card path:
 
    ```bash
-   npx -y @life-os/cli create path="Assets/.合同.pdf.md" content="<完整合并后的 Frontmatter>" overwrite
+   npx -y @life-os/cli create vault="<vault>" path="<exact-card-path>" content="<完整合并后的内容>" --literal-content overwrite --json
    ```
 
-   Use `overwrite` only after step 6 validates an existing card. Omit it when
+   Use `overwrite` only after validating an existing target file. Omit it when
    creating a missing card so a concurrent file cannot be replaced.
 
-10. Read the frontmatter again and verify the reserved fields and requested properties.
+8. Directly read back the actual file on disk inside the target vault (never
+   rely on the CLI receipt alone) and verify that every requested property,
+   tag, and preserved field is actually saved in the intended file.
 
 ## Hidden Files
 

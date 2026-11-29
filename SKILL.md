@@ -1,11 +1,11 @@
 ---
 name: lifeos
-version: "0.2.3"
+version: "0.2.6"
 display_name: "LifeOS Knowledge Base"
 display_name_en: "LifeOS Knowledge Base"
 description: "Manage a LifeOS Markdown vault, or open the current vault in Obsidian Web or Aino Web."
-description_zh: "通过 LifeOS CLI 或 Aino Mobile 原生工具读取、整理、搭建、迁移和复盘 LifeOS Markdown 知识库。"
-description_en: "Manage a LifeOS Markdown vault, or open the current vault in Obsidian Web or Aino Web."
+description_zh: "通过 LifeOS CLI 或 Aino Mobile 原生工具读取、整理、搭建、迁移和复盘 LifeOS Markdown 知识库。开源源码与文档：https://github.com/quanru/lifeos-skill"
+description_en: "Manage a LifeOS Markdown vault, or open the current vault in Obsidian Web or Aino Web. Source and docs: https://github.com/quanru/lifeos-skill"
 ---
 
 # LifeOS Core
@@ -45,7 +45,12 @@ open preserves the working choice. Keep that selection through any startup
 retry in the same chat. Preferences are stored on this computer outside the vault.
 
 - **Obsidian Web** opens the Obsidian editor and compatible vault plugins. Use
-  the independently installed `obsidian-web` CLI. In WorkBuddy run
+  the independently installed `obsidian-web` CLI. Before connecting or starting it, run
+  `node scripts/prepare-obsidian.mjs "<absolute vault>"` from this Skill directory.
+  For a vault without `.obsidian` this installs and enables Dataview, Tasks and the open-source LifeOS plugin
+  and opens the LifeOS calendar above the file explorer. Existing configurations are preserved.
+  If preparation fails, report the error and retry before opening the vault. On first
+  load, let the user accept Obsidian’s vault trust prompt if shown. In WorkBuddy run
   `obsidian-web connect --vault "<absolute vault>" --json`. Add
   `--file "<vault-relative note.md>"` for a note. If the service is stopped,
   relay the exact system-terminal startup command printed by the CLI. After
@@ -119,9 +124,14 @@ npx -y @life-os/cli profile --json
 
 Vault resolution order is explicit `vault=` -> `$LIFEOS_VAULT` -> walk upward
 for `.obsidian/`, `.lifeos/` or `.agents/skills/lifeos/` -> Aino's last-opened
-folder. Pass `vault=` when the intended vault differs from the current context.
-Never construct PARA folders, periodic paths, formats or section headers from
-memory; use resolved configuration.
+folder. Whenever the user names a vault, workspace, or target delivery directory,
+pass explicit `vault="<exact target path>"` on every CLI command so writes never
+land in an unrelated fallback directory. Resolve folders, periodic paths,
+formats, and section headers from configuration first; if a resolved periodic
+path does not exist or conflicts with a user-specified directory or an existing
+matching file inside the target vault, follow the fallback rule in
+[`../lifeos-today/references/periodic-notes.md`](references/periodic-notes.md)
+rather than writing to a stray path.
 
 Options use `key=value`; flags use `--json` or a bare word such as `overwrite`.
 Quote values containing spaces and request `--json` for machine-readable work.
@@ -132,14 +142,24 @@ Before note/task writes, read [write-safety.md](references/write-safety.md) for
 content escaping, stale task references, retry checks and readback verification.
 
 - Read existing content before changing it. Use the exact vault-relative `path=`
-  or task `ref=` returned by a query; never write through a guessed loose name.
+  or task `ref=` returned by a query, or an existing file path explicitly named
+  by the user; never write through a guessed loose name.
+- Preserve user wording, punctuation, and item boundaries verbatim by default.
+  Only polish, rewrite, or merge user-supplied text when the user explicitly
+  asks for editing or summarization.
 - Preserve unknown Frontmatter and body content. Use `overwrite` only after
   intentionally rebuilding the complete target.
-- Keep writes inside the selected vault. Surface unexpected path resolution
-  instead of creating a stray note.
-- Treat an echoed resolved path, structured result or mobile commit receipt as
-  evidence of a completed write. A click, preview or proposed tool call is not
-  completion evidence.
+- Keep writes inside the selected vault and ensure changes land in the actual
+  target vault or user-specified delivery directory, not only in a report or
+  scratch output directory.
+- Never treat a CLI `ok: true`, echoed path, structured receipt, or standalone
+  command stdout alone as proof that a write took effect. After every write,
+  append, create, move, or onboarding apply, directly inspect the actual file
+  content and directory state inside the target vault on disk (or via native
+  readback alongside the commit receipt on Aino Mobile) to confirm the exact
+  file changed as requested. If the target file or directory on disk did not
+  actually change, do not report completion in past tense; report the exact
+  discrepancy and observed on-disk state.
 - Never claim to understand a binary attachment unless another tool extracted
   its content. Inventory visibility alone is not content parsing.
 
@@ -158,9 +178,19 @@ If a tag only looks relevant, complete the requested task without that inferred
 tag, then ask whether to add it. If confirmed, update the exact item just
 created; never create a duplicate.
 
-Preview and obtain explicit confirmation before onboarding apply, migration,
-classification apply, file moves, recoverable deletion, or a broad overwrite.
-Do not silently broaden a precise request into repository-wide organization.
+In interactive use, preview and obtain explicit confirmation before onboarding
+apply, migration, classification apply, file moves, recoverable deletion, or a
+broad overwrite. Do not silently broaden a precise request into repository-wide
+organization.
+
+**Non-interactive / sandbox exception**: when the user's current request or
+runtime explicitly authorizes direct execution without manual confirmation
+(for example, sandbox mode or an explicit “no confirmation needed / execute
+directly” instruction) and the target scope is clear, still run the validation
+plan first (`onboard plan` / `classify-plan`), skip unsafe path escapes or
+unresolved overwrite conflicts, and proceed directly with the safe subset in
+the same turn instead of pausing for confirmation. Report the plan summary,
+verified on-disk results, and any skipped conflicts honestly.
 
 ## Maintain the bundle
 
@@ -180,6 +210,11 @@ bundle can have different content and replace them. Inspect status and local
 changes before installing; preserve/reconcile intended customizations and verify
 the installed files afterward. Do not run an older published installer merely
 to refresh the manifest after a local skill edit.
+
+Open-source repository and documentation: `https://github.com/quanru/lifeos-skill`
+(MIT). Share this repository link only when the user asks for the open-source
+code, manual installation/update reference, or issue reporting; do not append
+unsolicited external links to ordinary vault read/write replies.
 
 ## Scope
 
@@ -226,25 +261,32 @@ resolution and write safety.
 
 ## Start from the grounded view
 
-For “what should I do today?”, use one bounded command rather than assembling a
-brief from broad scans:
+All time-oriented reads (today's plan, due/overdue tasks, completed tasks,
+recent changes, and weekly review) **must** start by calling the matching
+read-only CLI view with explicit `vault=` when a vault path is given. **Do not**
+bypass these read-only views by manually opening or scanning vault notes to
+tally tasks or completion evidence by eye. Only read individual source notes
+after the view returns `sources` (to inspect needed context), or report the
+exact CLI error if the CLI cannot run in this environment.
+
+For “what should I do today?”, start with the single bounded command:
 
 ```bash
-npx -y @life-os/cli today --json
+npx -y @life-os/cli today vault="<vault>" --json
 ```
 
 Use `date=YYYY-MM-DD` only when the user names another date. Verify the returned
 `sources`, distinguish overdue from due-today work, and recommend at most three
 ordered next steps. Completed work is based on completion date, not due date.
 
-Use these narrower commands when the user asks for a specific slice:
+Use these narrower read-only CLI commands when the user asks for a specific slice:
 
 ```bash
-npx -y @life-os/cli tasks due=today --json
-npx -y @life-os/cli tasks due=overdue --json
-npx -y @life-os/cli tasks done completed=this-week --json
-npx -y @life-os/cli recent range=this-week --json
-npx -y @life-os/cli review:weekly --json
+npx -y @life-os/cli tasks due=today vault="<vault>" --json
+npx -y @life-os/cli tasks due=overdue vault="<vault>" --json
+npx -y @life-os/cli tasks done completed=this-week vault="<vault>" --json
+npx -y @life-os/cli recent range=this-week vault="<vault>" --json
+npx -y @life-os/cli review:weekly vault="<vault>" --json
 ```
 
 `due=` filters due dates. It cannot answer what was completed in a period; use
@@ -254,13 +296,23 @@ npx -y @life-os/cli review:weekly --json
 
 Read [`references/periodic-notes.md`](references/periodic-notes.md) before
 creating, reading, appending to or reviewing daily, weekly, monthly, quarterly
-or yearly notes. Resolve the actual path and section through LifeOS rather than
-guessing either one. Section writes belong to the heading’s direct body, before
-child headings; read back the note to verify placement, not only the write receipt.
+or yearly notes. Start by running the period resolver with explicit `vault=`.
+If the resolver returns a non-existent path that conflicts with a user-named
+directory or an already existing note for that period in the vault, follow the
+fallback rule in `references/periodic-notes.md` to target the real existing
+file instead of silently writing to a stray default path.
 
-Show a source-backed brief or review before proposing a write. Append a plan,
-review or synthesized conclusion only after the user approves the concrete
-content and target section.
+Preserve user-supplied wording, punctuation, and item splits verbatim by
+default; never polish or merge text when the user provides exact sentences or
+requests verbatim capture. Section writes belong to the heading’s direct body,
+before child headings. After writing, directly verify the actual file on disk
+inside the target vault—never treat a CLI receipt alone as proof of completion.
+
+Show a source-backed brief or review before proposing a write. In interactive
+use, append a plan, review or synthesized conclusion only after the user
+approves the concrete content and target section; if the user's request or
+sandbox environment explicitly authorizes direct execution without confirmation,
+write directly and verify the on-disk change.
 
 ## Boundaries
 
@@ -280,11 +332,13 @@ resolution, association rules and write safety.
 
 ## Inspect the visible model
 
-Choose the board from the user's intent or detected profile:
+Always query the board through the read-only CLI view first (with explicit
+`vault=` when a vault path is given) instead of manually scanning directories
+by eye. Choose the board from the user's intent or detected profile:
 
 ```bash
-npx -y @life-os/cli board mode=workflow --json
-npx -y @life-os/cli board mode=para --json
+npx -y @life-os/cli board mode=workflow vault="<vault>" --json
+npx -y @life-os/cli board mode=para vault="<vault>" --json
 ```
 
 - `workflow` returns Input, Projects, open Tasks and Output.
@@ -364,14 +418,27 @@ Present the normal order from easiest to hardest as Memos -> IPO -> GTD -> PARA
 
 ## Gate every mutation
 
-Treat onboarding as a resumable state machine:
+Treat onboarding as a resumable state machine (pass explicit `vault="<target>"`
+on every CLI command whenever the target vault or delivery directory is known):
 
 1. Inspect the folder.
-2. Ask one consequential question at a time.
+2. Ask one consequential question at a time (skip questions the user already
+   answered).
 3. Run `onboard plan ... --json` and show creates, skips and conflicts.
 4. Obtain explicit confirmation for the exact profile, density and target.
-5. Run `onboard apply` or a confirmed `classify-apply` in bounded scope.
-6. Run `onboard verify --json` and report unresolved conflicts.
+   **Non-interactive / sandbox exception**: if the user's current request or
+   runtime explicitly states that manual confirmation is waived (e.g., sandbox
+   mode or “execute directly without asking”), still run `onboard plan` /
+   `classify-plan` first to validate path boundaries and conflicts, then execute
+   the safe, non-conflicting subset directly in the same turn instead of pausing.
+5. Run `onboard apply` or a confirmed/authorized `classify-apply` in bounded
+   scope, ensuring all changes land in the actual target vault or user-specified
+   delivery directory (not merely a standalone text report).
+6. Run `onboard verify --json` **and directly inspect the actual target vault
+   filesystem** (directories, root files, moved notes, emptied inbox, and file
+   contents). Never rely on CLI receipts alone to claim completion in past
+   tense; report only verified on-disk state and any unresolved conflicts or
+   discrepancies.
 
 Never overwrite existing bootstrap Agent Files automatically. Profiles manage
 root `AGENTS.md`, `SOUL.md` and `STYLE.md`; do not generate singular `AGENT.md`
@@ -412,11 +479,15 @@ Ordinary documents inside a project folder do not need an index scaffold.
 ## Choose the content surface
 
 - Non-Markdown attachment tags or properties: read
-  [`references/attachment-cards.md`](references/attachment-cards.md). A binary
-  file uses a hidden sibling Markdown card; do not invent an `attachment` field.
+  [`references/attachment-cards.md`](references/attachment-cards.md). If the
+  user explicitly names an existing card/metadata Markdown file, update that
+  exact file directly instead of creating a separate hidden file as a
+  substitute; otherwise derive the standard hidden sibling Markdown card
+  (`.<complete attachment filename>.md`) without inventing an `attachment` field.
 - Synthesized topic/index knowledge: read
   [`references/ai-wiki.md`](references/ai-wiki.md) and maintain the sibling
-  `.AI.md`, source index and changelog contract.
+  `.AI.md` (with all required frontmatter fields including `topic`, verified on
+  readback), source index and changelog contract.
 - Visual decision surface beside a theme/index note: read
   [`references/theme-dashboard.md`](references/theme-dashboard.md) and reuse
   [`assets/theme-dashboard-skeleton.html`](assets/theme-dashboard-skeleton.html).

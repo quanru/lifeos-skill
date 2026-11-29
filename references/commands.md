@@ -357,12 +357,14 @@ npx -y @life-os/cli read path="-1. 捕获/相关笔记.md"
 
 ### Tag a non-Markdown attachment
 
-Derive the hidden sibling path mechanically, then read, validate and merge
-instead of overwriting unknown Frontmatter:
+If the user explicitly named an existing card/metadata file, read, merge, write
+back, and verify that exact file. Otherwise derive the hidden sibling path
+mechanically, then read, validate and merge instead of overwriting unknown
+Frontmatter:
 
 ```bash
-npx -y @life-os/cli read path="Assets/.合同.pdf.md" --json
-npx -y @life-os/cli create path="Assets/.合同.pdf.md" content="<完整合并后的 Frontmatter>" overwrite
+npx -y @life-os/cli read vault="<vault>" path="Assets/.合同.pdf.md" --json
+npx -y @life-os/cli create vault="<vault>" path="Assets/.合同.pdf.md" content="<完整合并后的 Frontmatter>" --literal-content overwrite --json
 ```
 
 A missing card is expected when the attachment has never received metadata.

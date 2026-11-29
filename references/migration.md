@@ -31,10 +31,16 @@ OPC Blank Vault.
 - Inventory and semantic classification are separate steps.
 - The agent proposes meaning; the service validates paths, collisions, and links.
 - Show destination, reason, evidence, and confidence for every item.
-- Require explicit user confirmation before moving any file.
+- In interactive use, require explicit user confirmation before moving any file.
+  In explicit non-interactive / sandbox mode where the user or prompt waives
+  manual confirmation, still validate with `classify-plan`, set `confirmed: true`
+  only for safe non-conflicting items, and apply directly in the same turn.
 - Keep uncertain files in place until reviewed. For old material that the user
   wants out of the way, recommend the template's Archive directory.
 - Never overwrite a same-named target.
+- After `classify-apply`, directly verify moved files, source removals, and
+  preserved content on disk inside the target vault / delivery directory; never
+  report completion from the CLI receipt alone.
 
 ## Build a bounded batch
 

@@ -97,7 +97,11 @@ Show the user:
 - whether a free-form `MEMORY.md` already exists (it remains unmanaged);
 - whether historical files will move in this phase.
 
-Require explicit confirmation before applying structure or editing settings.
+In interactive use, require explicit confirmation before applying structure or
+editing settings. In explicit non-interactive / sandbox mode where confirmation
+is waived by the user or runtime, validate the plan first, keep conflicts
+unoverwritten, and apply the safe subset directly in the same turn; verify all
+resulting files on disk before reporting completion.
 
 ## Merge settings by field
 

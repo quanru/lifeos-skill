@@ -28,13 +28,29 @@ host supports it; do not invent a CLI `content-file` or stdin option.
 
 ## Verify the saved result
 
-Read back the destination. Check requested content, literal text, valid
-frontmatter, intended section ownership and preservation of unrelated content.
-Repeated headings require identifying the exact section, not blindly using a
-name that can match more than once. Check the actual saved path and filename.
-For template-created notes also compare the selected template and `templatePath`
-receipt; preserve intentional query syntax and custom properties.
+Never treat a CLI `ok: true`, echoed path, or JSON write receipt alone as proof
+that the target vault changed. After every write, directly read back the actual
+file inside the user's target vault on disk (comparing before/after content)
+and check:
 
-A write receipt proves a mutation, not rendered UI, query completeness, external
-execution or dated task completion. Report those separately. For multi-file
-workflows, verify each affected file and keep partial progress explicit.
+- the exact file path belongs to the intended target vault or delivery
+  directory, not a stray fallback location;
+- the requested content actually appears on disk with verbatim user wording,
+  punctuation, and item boundaries intact (do not silently polish, re-punctuate,
+  or merge items unless the user explicitly asked for editing);
+- YAML frontmatter is valid and includes every required schema field and
+  user-requested field;
+- intended section ownership is correct and unrelated content is preserved.
+
+Repeated headings require identifying the exact section, not blindly using a
+name that can match more than once. For template-created notes also compare the
+selected template and `templatePath` receipt; preserve intentional query syntax
+and custom properties.
+
+If direct inspection shows the target file on disk did not change (for example,
+the write landed in another directory or a sandbox isolated the target vault),
+do not claim completion in past tense. Report the exact observed on-disk state
+and failure/discrepancy. A write receipt never proves rendered UI, query
+completeness, external execution, dated task completion, or unverified disk
+changes. For multi-file workflows, verify each affected file and directory on
+disk and keep partial progress explicit.

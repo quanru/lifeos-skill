@@ -43,20 +43,26 @@ or create another companion merely because an example uses a different name.
 
 ## Wiki page schema
 
-Every `.AI.md` page must include this frontmatter:
+Every `.AI.md` page must include all five required frontmatter fields below
+(plus any additional fields explicitly requested by the user):
 
 ```yaml
 ---
 type: wiki/主题
+topic: '<主题名称>'
 source: '[[同目录下的主题/索引笔记]]'
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
 ---
 ```
 
-Allowed `type` values:
+Required frontmatter fields:
 
-- `wiki/主题` — cross-source synthesis page
+- `type` — allowed value: `wiki/主题` (cross-source synthesis page)
+- `topic` — standalone topic name matching the subject/theme being synthesized
+- `source` — wikilink to the sibling topic/index source note
+- `created` — creation date (`YYYY-MM-DD`, preserved across updates)
+- `updated` — actual local edit date (`YYYY-MM-DD`)
 
 Body convention — **required** sections (in this order):
 
@@ -114,29 +120,38 @@ unknown frontmatter and useful manual content; set `updated` to the actual local
 edit date. Use `overwrite` only for a read-and-merged existing page, never for a
 new page. Replace the existing central-index entry instead of appending a second
 link; record each completed operation once. On interruption, inspect all three
-files and resume only missing steps. Read back the page, index link and log;
-report partial completion if any step fails. Do not report a full wiki update
-based on the page write alone.
+files and resume only missing steps.
+
+**Mandatory post-write field and disk verification**: directly read back the
+saved `.AI.md` page, central wiki index, and changelog from the target vault on
+disk (never rely on CLI write receipts alone). Explicitly verify every required
+frontmatter field (`type`, `topic`, `source`, `created`, `updated`, plus any
+user-requested fields) and all five required body sections (`一句话摘要`,
+`核心判断`, `材料地图`, `复盘`, `下一步行动`) are present and non-empty. Never
+claim “all fields are complete” without checking each field on the actual saved
+file; fix any missing field before finishing or report the exact gap. Report
+partial completion if any step fails. Do not report a full wiki update based on
+the page write alone.
 
 ### Concrete lifeos CLI commands
 
 ```bash
 # 1. locate the topic note and confirm vault layout
-npx -y @life-os/cli config
-npx -y @life-os/cli search query="学日语" type=file
+npx -y @life-os/cli config vault="<vault>" --json
+npx -y @life-os/cli search query="学日语" type=file vault="<vault>" --json
 
 # 2. read the topic note + any sibling that already exists
-npx -y @life-os/cli read path="4 资源/学日语/学日语.md"
-npx -y @life-os/cli read path="4 资源/学日语/学日语.AI.md"   # ok if missing — handle the error
+npx -y @life-os/cli read path="4 资源/学日语/学日语.md" vault="<vault>" --json
+npx -y @life-os/cli read path="4 资源/学日语/学日语.AI.md" vault="<vault>" --json   # ok if missing — handle the error
 
 # 3. update an existing, read-and-merged sibling; omit overwrite for a new page
-npx -y @life-os/cli create path="4 资源/学日语/学日语.AI.md" content="---\ntype: wiki/主题\nsource: \"[[学日语]]\"\ncreated: 2026-06-07\nupdated: 2026-06-07\n---\n\n## 一句话摘要\n..." overwrite
+npx -y @life-os/cli create vault="<vault>" path="4 资源/学日语/学日语.AI.md" content="---\ntype: wiki/主题\ntopic: \"学日语\"\nsource: \"[[学日语]]\"\ncreated: 2026-06-07\nupdated: 2026-06-07\n---\n\n## 一句话摘要\n..." overwrite --json
 
 # 4. only if this page has no index entry yet, append under the resolved section
-npx -y @life-os/cli append path="7 索引/7. AI Wiki 索引.md" section="4 资源" content="- [[4 资源/学日语/学日语.AI|学日语]] — 五十音过关 / 每日 30 分钟 / N4 目标"
+npx -y @life-os/cli append vault="<vault>" path="7 索引/7. AI Wiki 索引.md" section="4 资源" content="- [[4 资源/学日语/学日语.AI|学日语]] — 五十音过关 / 每日 30 分钟 / N4 目标" --json
 
 # 5. log the operation in the changelog
-npx -y @life-os/cli append path="7 索引/AI Wiki 变更日志.md" content="- 2026-06-07 update 4 资源/学日语/学日语.AI.md — refreshed core take + materials map"
+npx -y @life-os/cli append vault="<vault>" path="7 索引/AI Wiki 变更日志.md" content="- 2026-06-07 update 4 资源/学日语/学日语.AI.md — refreshed core take + materials map" --json
 ```
 
 Always use `overwrite` on step 3 only after reading the existing page — the

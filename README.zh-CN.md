@@ -11,6 +11,7 @@ GitHub 发行版把最新的核心、Aino Web、今日、看板、接管和内�
 
 ## 在 LifeOS 中使用
 
+- **开源仓库与问题反馈：** [github.com/quanru/lifeos-skill](https://github.com/quanru/lifeos-skill)（[Issues](https://github.com/quanru/lifeos-skill/issues)）
 - **在 Obsidian 里使用：** 阅读 [LifeOS Skill 使用指南](https://lifeos.md/zh/guide/ai-integration/lifeos-skill)。
 - **在 Aino 里使用：** 阅读 [Aino LifeOS Skill 使用指南](https://aino.md/zh/guide/ai/lifeos-skill.html)。
 
