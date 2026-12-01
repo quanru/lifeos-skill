@@ -1,6 +1,6 @@
 ---
 name: lifeos
-version: "0.2.7"
+version: "0.2.8"
 display_name: "LifeOS Knowledge Base"
 display_name_en: "LifeOS Knowledge Base"
 description: "Manage a LifeOS Markdown vault, or open the current vault in Obsidian Web or Aino Web."
@@ -170,13 +170,20 @@ template, preserve its advanced lists, and read back the saved index. Generic
 
 ## Confirm associations and consequential writes
 
-Project/theme tags are optional, user-owned associations. Add one only when the
-user explicitly names it, the source already carries it, or a durable preference
-authorizes automatic association.
+When creating a new project, area, resource, archive, or theme index note,
+automatically derive and write a clean theme tag (matching the vault's existing
+tag convention for that category, such as `项目/<name>` or `<name>`, unless the
+user specifies another tag or explicitly opts out) so its template's
+tag-indexed lists (`TaskListByTag`, `BulletListByTag`, `FileListByTag`) work
+immediately.
 
-If a tag only looks relevant, complete the requested task without that inferred
-tag, then ask whether to add it. If confirmed, update the exact item just
-created; never create a duplicate.
+For ordinary captures, daily records, or tasks, attach a project/theme tag when
+creating items within that project/theme workflow, when the user explicitly
+names it, when the source already carries it, or when a durable preference
+authorizes automatic association. If a tag on an unrelated note is only a weak
+guess, complete and verify the requested write without guessing, then ask
+whether to add it; if confirmed, update the exact item just created instead of
+creating a duplicate.
 
 In interactive use, preview and obtain explicit confirmation before onboarding
 apply, migration, classification apply, file moves, recoverable deletion, or a
@@ -309,7 +316,7 @@ npx -y @life-os/cli review:weekly vault="<vault>" --json
 ## Work with periodic notes
 
 Read [`references/periodic-notes.md`](references/periodic-notes.md) before
-creating, reading, appending to or reviewing daily, weekly, monthly, quarterly
+creating, reading, appending to, revising or reviewing daily, weekly, monthly, quarterly
 or yearly notes. Start by running the period resolver with explicit `vault=`.
 If the resolver returns a non-existent path that conflicts with a user-named
 directory or an already existing note for that period in the vault, follow the
@@ -370,11 +377,15 @@ editing a project, area, resource, archive or topic workspace. Use time-oriented
 notes for a day/week/month/quarter/year and theme notes for a durable subject.
 
 Create indexes from the resolved template and verify its advanced-list blocks
-after writing. Repair existing indexes by merging missing blocks, preserving
-custom queries and content; the reference above defines the checks.
+after writing. Automatically create and wire a clean theme tag for new
+projects/themes following the vault's existing tag convention (unless the user
+specifies a different tag or explicitly opts out). Repair existing indexes by
+merging missing blocks, preserving custom queries and content; the reference
+above defines the checks.
 
-Treat theme tags as optional user-owned associations. Never infer one from the
-active file, a nearby project, related search results or the only visible theme.
+When tagging unrelated notes or captures outside an explicit project/theme
+workflow, do not blindly guess a theme tag from the active file or a nearby
+project.
 
 ## Boundaries
 

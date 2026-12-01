@@ -2,7 +2,7 @@
 
 # lifeos-pro / calendar
 
-配置契约：`2ddc5665f8308454bee4b2eaafeaed6cd3e12198e223efdccaa4f433c12094c5`。运行时来源和生效状态请用 `config explain` / `config verify` 查询。
+配置契约：`45eba09919982c19882659fd79e2ab59bbcd46acdaff8ef33e56e4c08f4fc709`。运行时来源和生效状态请用 `config explain` / `config verify` 查询。
 
 ## useCalendar
 

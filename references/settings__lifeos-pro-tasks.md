@@ -2,7 +2,7 @@
 
 # lifeos-pro / tasks
 
-配置契约：`2ddc5665f8308454bee4b2eaafeaed6cd3e12198e223efdccaa4f433c12094c5`。运行时来源和生效状态请用 `config explain` / `config verify` 查询。
+配置契约：`45eba09919982c19882659fd79e2ab59bbcd46acdaff8ef33e56e4c08f4fc709`。运行时来源和生效状态请用 `config explain` / `config verify` 查询。
 
 ## useLocalRecurringTask
 
@@ -130,6 +130,94 @@
 {
   "type": "object",
   "properties": {
+    "groups": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "headers": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "paths": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "contents": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "mode": {
+                "enum": ["include", "exclude"]
+              },
+              "match": {
+                "enum": ["all", "any"]
+              },
+              "from": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "to": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "required": ["id", "name", "headers", "paths", "tags", "contents", "mode", "match"],
+            "additionalProperties": false
+          }
+        }
+      ]
+    },
+    "activeGroupId": {
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "pinnedTags": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "quickTag": {
+      "anyOf": [
+        {
+          "type": "string"
+        }
+      ]
+    },
     "headers": {
       "type": "array",
       "items": {

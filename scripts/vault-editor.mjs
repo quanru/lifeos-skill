@@ -77,7 +77,8 @@ try {
     const entry = await readFile(new URL('../SKILL.md', import.meta.url), 'utf8');
     const flatVersion = entry.match(/^version:\s*["']?(\d+\.\d+\.\d+)["']?\s*$/m)?.[1];
     const manifest = await readFile(new URL('../.lifeos-skill.json', import.meta.url), 'utf8')
-      .then(JSON.parse).catch(() => null);
+      .then(JSON.parse)
+      .catch(() => null);
     result.skillUpdate = await skillUpdateNotice(flatVersion ?? manifest?.version, flatVersion ? 'github' : 'bundle');
   }
   console.log(JSON.stringify(result));

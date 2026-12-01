@@ -2,7 +2,7 @@
 
 # aino-desktop / appearance
 
-配置契约：`2ddc5665f8308454bee4b2eaafeaed6cd3e12198e223efdccaa4f433c12094c5`。运行时来源和生效状态请用 `config explain` / `config verify` 查询。
+配置契约：`45eba09919982c19882659fd79e2ab59bbcd46acdaff8ef33e56e4c08f4fc709`。运行时来源和生效状态请用 `config explain` / `config verify` 查询。
 
 ## themeListHeader
 
@@ -371,6 +371,76 @@ Markdown 粗体文字颜色覆盖值。
 ```json
 {
   "enum": ["compact", "default"]
+}
+```
+
+## editorSpellcheck
+
+控制笔记编辑区的拼写检查。
+
+- 存储层：vault；访问：write。
+- 默认值：`false`。
+- 生效：由宿主更新配置并刷新相关界面与服务；未运行时下次启动生效。
+- 代码：`apps/aino-desktop/src/shared/contextSettings.d.ts`；默认值：`apps/aino-desktop/src/main/settingsDefaults.ts`。
+
+校验结构：
+
+```json
+{
+  "enum": [false, true]
+}
+```
+
+## editorHeadingMarker
+
+配置笔记标题的视觉标记，可组合使用下划线、级别标记和轮廓。
+
+- 存储层：vault；访问：write。
+- 默认值：未显式设置，由宿主或功能按需解析。
+- 生效：由宿主更新配置并刷新相关界面与服务；未运行时下次启动生效。
+- 代码：`apps/aino-desktop/src/shared/contextSettings.d.ts`；默认值：`apps/aino-desktop/src/main/settingsDefaults.ts`。
+
+校验结构：
+
+```json
+{
+  "anyOf": [
+    {
+      "enum": ["off"]
+    },
+    {
+      "enum": ["line"]
+    },
+    {
+      "enum": ["level"]
+    },
+    {
+      "enum": ["outline"]
+    },
+    {
+      "type": "array",
+      "items": {
+        "enum": ["line", "level", "outline"]
+      }
+    }
+  ]
+}
+```
+
+## editorHeadingMarkerMatchSize
+
+控制笔记标题标记是否随标题字号等比例缩放，竖线高度同步调整。
+
+- 存储层：vault；访问：write。
+- 默认值：未显式设置，由宿主或功能按需解析。
+- 生效：由宿主更新配置并刷新相关界面与服务；未运行时下次启动生效。
+- 代码：`apps/aino-desktop/src/shared/contextSettings.d.ts`；默认值：`apps/aino-desktop/src/main/settingsDefaults.ts`。
+
+校验结构：
+
+```json
+{
+  "enum": [false, true]
 }
 ```
 

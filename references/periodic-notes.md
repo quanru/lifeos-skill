@@ -30,9 +30,11 @@ vault before writing:
   1. **Do not** run `<period>:append` blindly against the missing default path
      (that would create a stray duplicate file while leaving the real periodic
      note untouched).
-  2. Target the verified existing vault-relative path directly with
+  2. Use the verified existing vault-relative path. For a new record in a
+     verified existing section, append with
      `npx -y @life-os/cli append vault="<vault>" path="<actual-relative-path>" section="<header>" content="..." --literal-content --json`
-     (or exact vault-scoped file edit if the CLI rejects the path).
+     (or an exact vault-scoped edit if the CLI rejects the path). For a
+     revision or continuation inside a list, locate and edit the current block.
   3. Explicitly note in your reply that the vault's configured/default resolver
      path differed from the actual existing note path and which exact path was
      updated.
@@ -58,35 +60,65 @@ Preserve intentional runtime query expressions left by the renderer.
    `yearly` (pass explicit `vault=` and `date=YYYY-MM-DD` when needed). Apply
    the fallback rule above if `exists: false` or the path conflicts with a
    user-named directory/existing file.
-2. Read the existing target note; when it is missing, inspect its configured
-   template. Check heading levels, not only the section name.
-3. Append with `section=<header>` into the heading’s direct body, before the
-   next heading of any depth, including child headings. For example, records
-   under `# 日常记录` must precede `## 习惯打卡`, not follow its checkboxes.
-   The CLI creates the section only when absent.
-4. For daily records, use `- HH:mm 内容` unless a tag association is already
-   authorized or the user specifies a different format. Use the environment's
-   local time.
-5. **Preserve user wording verbatim by default.** Keep the user's exact words,
-   punctuation, and separate bullet/line boundaries unchanged—never lightly
-   polish, alter punctuation, or merge multiple items into one unless the user
-   explicitly asks to polish, rewrite, or summarize. When the user supplies
-   exact sentences or requests 原文 / 逐字 / 原样 / 摘抄 / verbatim, pass
-   `--literal-content` (or exact literal escaping) and verify character-for-character
-   fidelity on readback.
-6. **Verify actual on-disk change before reporting completion.** Directly read
-   back the target note inside the user's vault on disk (do not rely solely on
-   CLI `ok: true`, echoed `section`, or receipt JSON). Confirm that:
-   - the target file inside the user's actual vault actually changed on disk;
-   - the exact text and punctuation appear once in the intended direct body;
-   - existing tasks and sections remain intact.
-     If the target file on disk shows no change, do not claim the write succeeded;
-     diagnose whether it landed in another path/vault and fix or report honestly.
-     Older CLI versions may append after child sections: if readback shows this,
-     relocate only the new block before the first child heading and read back again;
-     do not repeat the append or restructure the user’s template.
+2. Read the actual note before each append or revision. For a missing note,
+   inspect its configured template. If placement is unclear, compare the vault
+   settings, template and nearby dates. Preserve the headings in the actual
+   note, including their wording, order and levels. “不要新增二级标题” leaves
+   existing first-level headings in place.
+3. For an independent record, use the verified heading’s direct body, before
+   the next heading of any depth (including child headings). Use
+   `section=<header>` only for a unique, existing target heading: the CLI can
+   create a missing section. A heading-free diary can stay heading-free. If the
+   intended body is still ambiguous, ask where to put the record.
+4. For an outline or bullet journal, use nested bullets for topics, items and
+   details. To continue a topic, insert children in that topic’s list before
+   its next sibling. To revise an entry, locate its current text and edit only
+   the requested part. Follow the [write checks](write-safety.md)
+   for intervening edits and readback.
+5. Preserve user wording, punctuation and item boundaries except for explicitly
+   requested edits or formatting. For 原文 / 逐字 / 原样 / 摘抄 / verbatim,
+   pass `--literal-content` (or exact literal escaping) and check fidelity on
+   readback.
+6. Read back the saved record in the target vault and compare it with the
+   pre-write note. Check its heading and neighbors, including older entries,
+   tasks and child sections. Older CLIs may append after child sections: if
+   that happens, relocate only the new block and read again before reporting
+   completion.
 
-Example:
+### Daily timestamps
+
+Follow the user’s convention or the vault’s existing entries for timestamp
+format and placement. In an outer-timestamp outline, give each independent
+top-level record one timestamp. Keep that timestamp when adding children:
+
+```markdown
+- 15:31 《霞浦中秋见闻录》
+  - 第一条见闻
+  - 第二条见闻
+```
+
+A capture-time convention can use local time for a new record, even for a
+retrospective. Preserve supplied event times or expressions such as “昨晚”.
+When the event time is unknown, leave it unspecified. Use the current clock
+only for a capture timestamp, never to supply a missing event time.
+
+### People mentioned in daily records
+
+Apply inline person tags when requested by the user or established by their
+vault rules. Check every person mentioned in the text being added or revised.
+Search the vault’s existing tags and their use in context to establish identity.
+Replace each confirmed mention in place, e.g. `跟 #同事/某人 聊`. Separate
+the tag from adjacent words so Markdown recognizes the complete tag. A tag alone
+does not establish an employer, job title or other biographical details.
+
+For an unresolved nickname, namesake, multiple matches or a missing tag,
+collect the original names and ask together which person and exact tag to use.
+Do not invent names, relationship categories or tags. When only a few mentions
+remain unresolved, keep their original wording in the saved entry, apply the
+confirmed tags and report the open names. After clarification, edit those
+mentions in the existing entry.
+
+For a vault using `日常记录` and capture timestamps:
 
 ```bash
 npx -y @life-os/cli daily:append vault="<vault>" section="日常记录" content="- 14:30 记录一个新想法" --literal-content --json
@@ -113,7 +145,7 @@ after explicit confirmation (in explicit non-interactive / sandbox mode where
 the user authorized direct execution, proceed directly and verify the on-disk
 file change).
 
-For a morning check, query open work through the CLI views before capturing the plan:
+For a morning check in the same example vault, query open work before capturing the plan:
 
 ```bash
 npx -y @life-os/cli tasks due=today vault="<vault>" --json

@@ -17,6 +17,11 @@ host supports it; do not invent a CLI `content-file` or stdin option.
   replacement, reread it; if changed since the initial read, merge against the
   latest content. A CLI `overwrite` is not a compare-and-swap operation and does
   not protect against another app/session editing concurrently.
+- For a diary continuation or correction, identify the exact list item in its
+  current heading and surrounding entries. Prefer a scoped edit that matches
+  the current block. If it changed, reread and apply only the requested change
+  to the latest text. If the target or the merge is ambiguous, leave it intact
+  and report the conflict. Never rebuild earlier entries from chat history.
 - Task `file:line` references are positions, not IDs. Reread the current task
   text/state, refresh its line after preceding edits, and verify the intended
   checkbox afterward. On supported CLI versions, pass `expected=<exact-current-line>`
@@ -41,6 +46,12 @@ and check:
 - YAML frontmatter is valid and includes every required schema field and
   user-requested field;
 - intended section ownership is correct and unrelated content is preserved.
+
+For a diary edit, compare the saved headings (text, levels and order), adjacent
+old entries, and the added or revised block with the latest pre-write content.
+Check nesting, timestamp placement and each requested inline person tag. If a
+check fails or readback is unavailable, state exactly what could be verified
+and what is missing. Claim completion only for verified changes.
 
 Repeated headings require identifying the exact section, not blindly using a
 name that can match more than once. For template-created notes also compare the
