@@ -49,7 +49,8 @@ and check:
 
 For a diary edit, compare the saved headings (text, levels and order), adjacent
 old entries, and the added or revised block with the latest pre-write content.
-Check nesting, timestamp placement and each requested inline person tag. If a
+Check nesting, timestamp placement and the inline person tags called for by
+the vault’s diary convention or the user’s request. If a
 check fails or readback is unavailable, state exactly what could be verified
 and what is missing. Claim completion only for verified changes.
 

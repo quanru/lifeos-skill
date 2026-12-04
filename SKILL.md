@@ -13,6 +13,12 @@ description_en: "Manage a LifeOS Markdown vault, or open the current vault in Ob
 This flat distribution combines the complete LifeOS Skill bundle in one package.
 Apply the shared runtime and safety contract here before using any domain workflow.
 
+Keep private vault data in the vault. When maintaining or sharing any part of
+this Skill, use independently invented examples and fixtures. Never copy diary
+text, personal relationships, finances, private links, credentials or local
+paths into instructions, scripts, assets, tests or generated packages. Changing
+a name alone can still identify the people involved.
+
 ## Open a vault in a desktop AI client
 
 For “open this vault”, “show this note”, or the bare “LifeOS” shortcut, use the
@@ -323,10 +329,10 @@ directory or an already existing note for that period in the vault, follow the
 fallback rule in `references/periodic-notes.md` to target the real existing
 file instead of silently writing to a stray default path.
 
-Preserve user-supplied wording, punctuation, and item splits verbatim by
-default; never polish or merge text when the user provides exact sentences or
-requests verbatim capture. Section writes belong to the heading’s direct body,
-before child headings. After writing, directly verify the actual file on disk
+Preserve the user’s wording, punctuation and item splits. For ordinary diary
+entries, apply the vault’s [person-tag convention](references/periodic-notes.md#people-mentioned-in-daily-records)
+as you write. Keep explicitly verbatim passages literal. Section writes belong
+to the heading’s direct body, before child headings. After writing, directly verify the actual file on disk
 inside the target vault—never treat a CLI receipt alone as proof of completion.
 
 Show a source-backed brief or review before proposing a write. In interactive

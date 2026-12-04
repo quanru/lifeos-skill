@@ -75,8 +75,9 @@ Preserve intentional runtime query expressions left by the renderer.
    its next sibling. To revise an entry, locate its current text and edit only
    the requested part. Follow the [write checks](write-safety.md)
    for intervening edits and readback.
-5. Preserve user wording, punctuation and item boundaries except for explicitly
-   requested edits or formatting. For 原文 / 逐字 / 原样 / 摘抄 / verbatim,
+5. Preserve wording, punctuation and item boundaries when applying
+   [inline person tags](#people-mentioned-in-daily-records) or requested edits.
+   For 原文 / 逐字 / 原样 / 摘抄 / verbatim,
    pass `--literal-content` (or exact literal escaping) and check fidelity on
    readback.
 6. Read back the saved record in the target vault and compare it with the
@@ -92,9 +93,9 @@ format and placement. In an outer-timestamp outline, give each independent
 top-level record one timestamp. Keep that timestamp when adding children:
 
 ```markdown
-- 15:31 《霞浦中秋见闻录》
-  - 第一条见闻
-  - 第二条见闻
+- 10:15 《纸桥实验》
+  - 把纸折成拱形。
+  - 在桥面中央加一枚垫片。
 ```
 
 A capture-time convention can use local time for a new record, even for a
@@ -104,19 +105,20 @@ only for a capture timestamp, never to supply a missing event time.
 
 ### People mentioned in daily records
 
-Apply inline person tags when requested by the user or established by their
-vault rules. Check every person mentioned in the text being added or revised.
-Search the vault’s existing tags and their use in context to establish identity.
-Replace each confirmed mention in place, e.g. `跟 #同事/某人 聊`. Separate
-the tag from adjacent words so Markdown recognizes the complete tag. A tag alone
-does not establish an employer, job title or other biographical details.
+Apply inline person tags when requested or when the vault uses them in daily
+records. In such a vault, “记个日记” is enough. Check each name against existing
+tags and their use in earlier notes. Reuse the matching tag when the identity
+is clear. For a first mention, use the name the user supplied under the vault’s
+established category when the user explicitly gives that relationship. For
+example, in a vault that uses `#同事/姓名`, write `我的同事林舟说` as
+`我的同事 #同事/林舟 说` on the first save. Separate tags from surrounding
+words and leave existing inline tags intact.
 
-For an unresolved nickname, namesake, multiple matches or a missing tag,
-collect the original names and ask together which person and exact tag to use.
-Do not invent names, relationship categories or tags. When only a few mentions
-remain unresolved, keep their original wording in the saved entry, apply the
-confirmed tags and report the open names. After clarification, edit those
-mentions in the existing entry.
+If a nickname or namesake is ambiguous, or the relationship or tag convention
+is unclear, save the original name and ask about the unresolved mentions
+together. Apply the clarification to the same entry. Honor requests for exact
+transcription or existing tags only. On readback, check that each resolved
+name is tagged once per mention and the rest of the wording is preserved.
 
 For a vault using `日常记录` and capture timestamps:
 

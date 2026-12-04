@@ -64,8 +64,8 @@ Derive the output by replacing the source Markdown extension:
 <dir>/<basename>.md       -> <dir>/<basename>.html
 <dir>/<basename>.markdown -> <dir>/<basename>.html
 
-4 资源/学日语/学日语.md     -> 4 资源/学日语/学日语.html
-1 项目/X/X.README.md      -> 1 项目/X/X.README.html
+资料/示例色卡/示例色卡.md     -> 资料/示例色卡/示例色卡.html
+项目/X/X.README.md      -> 项目/X/X.README.html
 ```
 
 When starting from `.AI.md`, use its `source:` note. Only remove `.AI` as a
@@ -193,7 +193,7 @@ for intervening changes before using `overwrite`. The example below assumes
 that existing-page check has completed:
 
 ```bash
-npx -y @life-os/cli create path="4 资源/学日语/学日语.html" content="<full html>" overwrite
+npx -y @life-os/cli create path="资料/示例色卡/示例色卡.html" content="<full html>" overwrite
 ```
 
 Direct filesystem writing is acceptable for large dashboards when the runtime

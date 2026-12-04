@@ -19,11 +19,10 @@ Use it whenever the user asks you to "整理一下 X 主题"、"更新 AI Wiki"�
 
 ## Source scope
 
-Resolve source directories through `config` and the detected profile. All numbered
-Chinese paths below are examples from one vault, not defaults to create in
-another vault. Discover the existing wiki index and changelog before writing;
-if absent, choose their exact paths within the requested scope, reusing the
-vault's language and structure rather than inventing `7 索引/`.
+Resolve source directories through `config` and the detected profile. The
+commands below use a fictional sample vault. Locate the wiki index and
+changelog before writing. If either is missing, choose its path using the
+vault's language and structure.
 
 **Do not rewrite source notes** during AI Wiki ingestion unless the user
 explicitly asks for source-note edits.
@@ -138,20 +137,20 @@ the page write alone.
 ```bash
 # 1. locate the topic note and confirm vault layout
 npx -y @life-os/cli config vault="<vault>" --json
-npx -y @life-os/cli search query="学日语" type=file vault="<vault>" --json
+npx -y @life-os/cli search query="示例色卡" type=file vault="<vault>" --json
 
 # 2. read the topic note + any sibling that already exists
-npx -y @life-os/cli read path="4 资源/学日语/学日语.md" vault="<vault>" --json
-npx -y @life-os/cli read path="4 资源/学日语/学日语.AI.md" vault="<vault>" --json   # ok if missing — handle the error
+npx -y @life-os/cli read path="资料/示例色卡/示例色卡.md" vault="<vault>" --json
+npx -y @life-os/cli read path="资料/示例色卡/示例色卡.AI.md" vault="<vault>" --json   # ok if missing — handle the error
 
 # 3. update an existing, read-and-merged sibling; omit overwrite for a new page
-npx -y @life-os/cli create vault="<vault>" path="4 资源/学日语/学日语.AI.md" content="---\ntype: wiki/主题\ntopic: \"学日语\"\nsource: \"[[学日语]]\"\ncreated: 2026-06-07\nupdated: 2026-06-07\n---\n\n## 一句话摘要\n..." overwrite --json
+npx -y @life-os/cli create vault="<vault>" path="资料/示例色卡/示例色卡.AI.md" content="---\ntype: wiki/主题\ntopic: \"示例色卡\"\nsource: \"[[示例色卡]]\"\ncreated: 2030-01-15\nupdated: 2030-01-15\n---\n\n## 一句话摘要\n..." overwrite --json
 
 # 4. only if this page has no index entry yet, append under the resolved section
-npx -y @life-os/cli append vault="<vault>" path="7 索引/7. AI Wiki 索引.md" section="4 资源" content="- [[4 资源/学日语/学日语.AI|学日语]] — 五十音过关 / 每日 30 分钟 / N4 目标" --json
+npx -y @life-os/cli append vault="<vault>" path="索引/主题目录.md" section="资料" content="- [[资料/示例色卡/示例色卡.AI|示例色卡]] — 按色系整理纸样，附三张对照图" --json
 
 # 5. log the operation in the changelog
-npx -y @life-os/cli append vault="<vault>" path="7 索引/AI Wiki 变更日志.md" content="- 2026-06-07 update 4 资源/学日语/学日语.AI.md — refreshed core take + materials map" --json
+npx -y @life-os/cli append vault="<vault>" path="索引/变更记录.md" content="- 2030-01-15 update 资料/示例色卡/示例色卡.AI.md — refreshed core take + materials map" --json
 ```
 
 Always use `overwrite` on step 3 only after reading the existing page — the
@@ -172,9 +171,9 @@ When answering from the AI Wiki:
    unless the user explicitly overrides this rule.
 
 ```bash
-npx -y @life-os/cli read path="7 索引/7. AI Wiki 索引.md"
-npx -y @life-os/cli read path="4 资源/学日语/学日语.AI.md"
-npx -y @life-os/cli search query="五十音" type=content limit=10   # fall back to source scan
+npx -y @life-os/cli read path="索引/主题目录.md"
+npx -y @life-os/cli read path="资料/示例色卡/示例色卡.AI.md"
+npx -y @life-os/cli search query="纸样" type=content limit=10   # fall back to source scan
 ```
 
 ## Lint flow

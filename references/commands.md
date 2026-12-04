@@ -345,14 +345,14 @@ Read or locate the exact target before a mutation:
 
 ```bash
 npx -y @life-os/cli tasks keyword="季度报告"
-npx -y @life-os/cli task done ref="0. 周期笔记/2025/Daily/05/2025-05-30.md:14"
+npx -y @life-os/cli task done ref="<file:line returned by tasks>"
 ```
 
 ### Research a topic
 
 ```bash
-npx -y @life-os/cli search query="超线性回报" type=content limit=20
-npx -y @life-os/cli read path="-1. 捕获/相关笔记.md"
+npx -y @life-os/cli search query="纸样" type=content limit=20
+npx -y @life-os/cli read path="资料/示例色卡/纸样说明.md"
 ```
 
 ### Tag a non-Markdown attachment
@@ -375,9 +375,9 @@ conflict rules.
 ### Generate a theme dashboard
 
 ```bash
-npx -y @life-os/cli read path="4 资源/学日语/学日语.md"
-npx -y @life-os/cli read path="4 资源/学日语/学日语.AI.md"
-npx -y @life-os/cli create path="4 资源/学日语/学日语.html" content="<full html>" overwrite
+npx -y @life-os/cli read path="资料/示例色卡/示例色卡.md"
+npx -y @life-os/cli read path="资料/示例色卡/示例色卡.AI.md"
+npx -y @life-os/cli create path="资料/示例色卡/示例色卡.html" content="<full html>" overwrite
 ```
 
 The `.AI.md` read may legitimately report a missing file. Before writing, load
