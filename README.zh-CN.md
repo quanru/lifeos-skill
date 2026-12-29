@@ -20,10 +20,10 @@ npx skills add quanru/lifeos-skill -a codex
 
 > 使用 LifeOS Skill，只读检查这个练习库。列出未完成任务的原文、文件名和行号，跳过已勾选的任务。不要修改任何笔记。
 
-用下面的命令核对结果。练习库应该只返回 `Projects/Launch.md` 第 6 行的「确认场地 #launch」。「发出议程」已经完成。
+用已安装并信任的 LifeOS CLI（`@life-os/cli`）核对结果。练习库应该只返回 `Projects/Launch.md` 第 6 行的「确认场地 #launch」。「发出议程」已经完成。
 
 ```sh
-npx -y @life-os/cli tasks todo vault="$PWD" --json
+lifeos tasks todo vault="$PWD" --json
 ```
 
 ## 如何用日记做周复盘？
@@ -31,6 +31,41 @@ npx -y @life-os/cli tasks todo vault="$PWD" --json
 > 阅读练习库中 12 月 21 日和 23 日的日记及 Launch 项目，按已完成、等待回复、下一步分组。每项注明出处，缺少证据就标为未知。
 
 图书馆还没回复，不能写成场地已经预订。对照[完整周复盘练习](https://lifeos.md/zh/guide/quick-start/meetup)，检查结论能否回到原文。
+
+## Obsidian 周复盘怎么区分本周到期和本周完成的任务？
+
+三条任务打了勾，只有一条能算进本周成果。要回答「这周做完了什么」，看完成日期 ✅。截止日期 📅 只能告诉你原计划哪天交付。
+
+在空文件夹里新建 `Launch.md`，从第一行开始粘贴下面四条任务。
+
+```markdown
+- [x] 发出议程 📅 2026-12-18 ✅ 2026-12-21
+- [x] 预订投影仪 📅 2026-12-22 ✅ 2026-12-17
+- [x] 打印胸牌
+- [ ] 确认场地 📅 2026-12-23
+```
+
+在 Codex 或 Claude Code 中打开这个文件夹，启用 LifeOS Skill 后可以这样问：
+
+> 只读检查 2026 年 12 月 21 日至 27 日的任务。哪些能确认在这周完成，哪些还没做完？列出文件和行号，单独说明无法确定完成日期的任务。
+
+在同一目录用已安装的 LifeOS CLI 核对：
+
+```sh
+lifeos tasks todo vault="$PWD" --json
+lifeos review:weekly date=2026-12-23 vault="$PWD" --json
+```
+
+用 LifeOS CLI 0.1.22 实测，待办查询只返回第 4 行。周复盘的 `completedTasks` 只有第 1 行，`openTasks` 只有第 4 行。对照原文就能解释其余两条。
+
+| 行号 | 任务 | 周报里怎么写 |
+| --- | --- | --- |
+| 1 | 发出议程 | 上周到期，12 月 21 日完成，计入本周成果 |
+| 2 | 预订投影仪 | 本周到期，但 12 月 17 日就已完成 |
+| 3 | 打印胸牌 | 已勾选，完成日期未知 |
+| 4 | 确认场地 | 仍是待办，跟进场地回复 |
+
+这里的日期取自示例笔记。要找出第 3 行这样的记录，需要同时阅读原文。
 
 ## Skill、CLI 和示例库怎么选？
 

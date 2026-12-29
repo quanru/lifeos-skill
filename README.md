@@ -20,10 +20,10 @@ npx skills add quanru/lifeos-skill -a codex
 
 > Use LifeOS Skill to review this practice vault without editing it. List each unfinished task with its original text, filename and line number. Skip checked tasks.
 
-Cross-check with the command below. Expect just one result, `Confirm venue #launch` on line 6 of `Projects/Launch.md`. The agenda task is already complete.
+Cross-check with an installed, trusted LifeOS CLI (`@life-os/cli`). Expect just one result, `Confirm venue #launch` on line 6 of `Projects/Launch.md`. The agenda task is already complete.
 
 ```sh
-npx -y @life-os/cli tasks todo vault="$PWD" --json
+lifeos tasks todo vault="$PWD" --json
 ```
 
 ## How do I review a week of daily notes?
@@ -31,6 +31,41 @@ npx -y @life-os/cli tasks todo vault="$PWD" --json
 > Read the December 21 and 23 daily notes and the Launch project. Group the evidence into completed work, outstanding replies and next actions. Cite the source for each item. Mark anything unsupported as unknown.
 
 The library has yet to reply. A room with enough seats is still an unconfirmed booking. Compare the answer with the [weekly review walkthrough](https://lifeos.md/guide/quick-start/meetup).
+
+## Obsidian weekly review — which tasks did I finish this week?
+
+Three boxes are checked. Only one task has evidence of completion this week. For a weekly review of Markdown tasks, use the completion date ✅ to count finished work. The due date 📅 tells you when it was expected.
+
+In an empty folder, create `Launch.md` and paste these four lines starting at line 1.
+
+```markdown
+- [x] Send agenda 📅 2026-12-18 ✅ 2026-12-21
+- [x] Book projector 📅 2026-12-22 ✅ 2026-12-17
+- [x] Print badges
+- [ ] Confirm venue 📅 2026-12-23
+```
+
+Open that folder in Codex or Claude Code with LifeOS Skill enabled and try this prompt.
+
+> Review December 21–27, 2026 without editing any files. Which tasks did I finish that week? Which are still open? Cite the file and line for each task. Flag checked tasks with no completion date separately.
+
+To check the answer, run the installed LifeOS CLI from the same folder.
+
+```sh
+lifeos tasks todo vault="$PWD" --json
+lifeos review:weekly date=2026-12-23 vault="$PWD" --json
+```
+
+In a test with LifeOS CLI 0.1.22, the open task query returned only line 4. The weekly review returned line 1 in `completedTasks` and line 4 in `openTasks`. The source note explains the other two.
+
+| Line | Task | How to report it |
+| --- | --- | --- |
+| 1 | Send agenda | Due last week, finished December 21. Count it this week. |
+| 2 | Book projector | Due this week, already finished December 17. |
+| 3 | Print badges | Checked, completion date unknown. |
+| 4 | Confirm venue | Still open. Follow up on the booking. |
+
+Read the source alongside the report to catch undated completions like line 3.
 
 ## Which part do I need?
 
