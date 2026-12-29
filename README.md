@@ -67,6 +67,86 @@ In a test with LifeOS CLI 0.1.22, the open task query returned only line 4. The 
 
 Read the source alongside the report to catch undated completions like line 3.
 
+## How can AI organize Markdown notes into PARA when migrating to Obsidian?
+
+Ask the agent to explain what each note is for before previewing any moves. Booking a room has a deadline, so it belongs in Projects. Hosting meetups every month is an ongoing responsibility, so it belongs in Areas. Create these four files in an empty practice vault and try this prompt.
+
+> Read Inbox without changing anything. For each note, show its path, proposed PARA folder and a supporting quote. Check incoming links and destination name collisions. Leave uncertain notes in place. Show me the table and wait for my approval.
+
+| File | Contents | Suggested folder |
+| --- | --- | --- |
+| `Inbox/Launch.md` | `Book a room by Friday. See [[Venue]].` | `1. Projects` |
+| `Inbox/Community.md` | `Host a meetup every month. See [[Launch]].` | `2. Areas` |
+| `Inbox/Venue.md` | `Room capacity and equipment guide.` | `3. Resources` |
+| `Inbox/November.md` | `Last November’s meetup is closed.` | `4. Archive` |
+
+<details>
+<summary>Practice plan with confirmation preset for these four fictional notes only.</summary>
+
+`.lifeos/classification-plans/demo.json`
+
+```json
+{
+  "root": ".",
+  "profile": "para",
+  "locale": "en",
+  "suggestions": [
+    {
+      "source": "Inbox/Launch.md",
+      "destinationDirectory": "1. Projects",
+      "confidence": "high",
+      "reason": "deadline",
+      "evidence": [
+        "content"
+      ],
+      "confirmed": true
+    },
+    {
+      "source": "Inbox/Community.md",
+      "destinationDirectory": "2. Areas",
+      "confidence": "high",
+      "reason": "recurring",
+      "evidence": [
+        "content"
+      ],
+      "confirmed": true
+    },
+    {
+      "source": "Inbox/Venue.md",
+      "destinationDirectory": "3. Resources",
+      "confidence": "high",
+      "reason": "reference",
+      "evidence": [
+        "content"
+      ],
+      "confirmed": true
+    },
+    {
+      "source": "Inbox/November.md",
+      "destinationDirectory": "4. Archive",
+      "confidence": "high",
+      "reason": "completed",
+      "evidence": [
+        "content"
+      ],
+      "confirmed": true
+    }
+  ]
+}
+```
+
+</details>
+
+Save the plan above in the practice vault. From its root, preview it with LifeOS CLI 0.1.22.
+
+```sh
+lifeos onboard classify-plan file=.lifeos/classification-plans/demo.json vault=. --json
+```
+
+The preview reported two `unsafe-links` conflicts. Community links to Launch, which links to Venue. Stop and review the links even though two other notes are marked `ready`.
+
+In a separate practice copy, replace both bracketed links with plain text and preview again. An existing `3. Resources/Venue.md` triggers `target-exists`. In a copy without that collision, all four notes were `ready`. Only after reviewing and approving the moves, replace `classify-plan` with `classify-apply` in the command. All four files moved with identical contents in our test. Back up real notes, preserve their links and review each move individually.
+
 ## Which part do I need?
 
 - **LifeOS Skill** gives the agent a workflow for finding, organizing and checking notes.

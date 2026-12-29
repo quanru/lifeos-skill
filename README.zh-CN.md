@@ -67,6 +67,86 @@ lifeos review:weekly date=2026-12-23 vault="$PWD" --json
 
 这里的日期取自示例笔记。要找出第 3 行这样的记录，需要同时阅读原文。
 
+## 个人知识库迁移到 Obsidian，怎么让 AI 按 PARA 自动整理笔记？
+
+先让 AI 解释每篇笔记的用途，再预览移动计划。比如，订场地有截止日期，属于项目。每月办活动是持续职责，属于领域。在一个空的练习库里创建下面四个文件，试试这段提示。
+
+> 只读查看 Inbox，按 PARA 给出原路径、建议目录和一句原文依据。列出哪些笔记链接到了待移动文件，检查目标是否重名。拿不准的留在原处。先给我看表格，等我确认后再操作。
+
+| 文件 | 正文 | 参考分类 |
+| --- | --- | --- |
+| `Inbox/Launch.md` | `周五前订好场地。参考 [[Venue]]。` | `1. Projects` |
+| `Inbox/Community.md` | `每月组织一次社区活动。当前项目 [[Launch]]。` | `2. Areas` |
+| `Inbox/Venue.md` | `场地容纳人数和设备说明。` | `3. Resources` |
+| `Inbox/November.md` | `去年十一月的分享会已结束。` | `4. Archive` |
+
+<details>
+<summary>展开练习计划。仅供这四篇虚构笔记使用，已预设确认。</summary>
+
+`.lifeos/classification-plans/demo.json`
+
+```json
+{
+  "root": ".",
+  "profile": "para",
+  "locale": "en",
+  "suggestions": [
+    {
+      "source": "Inbox/Launch.md",
+      "destinationDirectory": "1. Projects",
+      "confidence": "high",
+      "reason": "deadline",
+      "evidence": [
+        "content"
+      ],
+      "confirmed": true
+    },
+    {
+      "source": "Inbox/Community.md",
+      "destinationDirectory": "2. Areas",
+      "confidence": "high",
+      "reason": "recurring",
+      "evidence": [
+        "content"
+      ],
+      "confirmed": true
+    },
+    {
+      "source": "Inbox/Venue.md",
+      "destinationDirectory": "3. Resources",
+      "confidence": "high",
+      "reason": "reference",
+      "evidence": [
+        "content"
+      ],
+      "confirmed": true
+    },
+    {
+      "source": "Inbox/November.md",
+      "destinationDirectory": "4. Archive",
+      "confidence": "high",
+      "reason": "completed",
+      "evidence": [
+        "content"
+      ],
+      "confirmed": true
+    }
+  ]
+}
+```
+
+</details>
+
+将上面的计划保存到练习库，在库根目录用 LifeOS CLI 0.1.22 预览。
+
+```sh
+lifeos onboard classify-plan file=.lifeos/classification-plans/demo.json vault=. --json
+```
+
+实测有两条 `unsafe-links`，因为 Community 引用了 Launch，Launch 又引用了 Venue。此时停下来核对链接。即使其余两篇显示为 `ready`，也不要执行整份计划。
+
+在另一份练习副本中，把两处双括号改成普通文字，再预览。若已有 `3. Resources/Venue.md`，会报 `target-exists`。在无重名的副本中，四篇都显示为 `ready`。核对并确认后，才可将命令中的 `classify-plan` 换成 `classify-apply`。实测四篇移动后正文均未改变。迁移真实笔记前请先备份，保留链接，逐项复核计划。
+
 ## Skill、CLI 和示例库怎么选？
 
 - **LifeOS Skill** 给助手提供查找、整理和核对笔记的工作步骤。
