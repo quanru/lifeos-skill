@@ -3,9 +3,9 @@ name: lifeos
 version: "0.2.8"
 display_name: "LifeOS Knowledge Base"
 display_name_en: "LifeOS Knowledge Base"
-description: "Manage a LifeOS Markdown vault, or open the current vault in Obsidian Web or Aino Web."
-description_zh: "通过 LifeOS CLI 或 Aino Mobile 原生工具读取、整理、搭建、迁移和复盘 LifeOS Markdown 知识库。开源源码与文档：https://github.com/quanru/lifeos-skill"
-description_en: "Manage a LifeOS Markdown vault, or open the current vault in Obsidian Web or Aino Web. Source and docs: https://github.com/quanru/lifeos-skill"
+description: "Find open Obsidian tasks in Markdown notes with file and line references, draft a weekly review from daily notes, and preview file moves in Codex or Claude Code. Manage a LifeOS Markdown vault, or open the current vault in Obsidian Web or Aino Web."
+description_zh: "在 Codex 或 Claude Code 中查找 Obsidian 和 Markdown 笔记里的未完成任务，标出文件和行号，用日记整理周复盘，移动文件前先预览计划。通过 LifeOS CLI 或 Aino Mobile 原生工具读取、整理、搭建、迁移和复盘 LifeOS Markdown 知识库。开源源码与文档：https://github.com/quanru/lifeos-skill"
+description_en: "Find open Obsidian tasks in Markdown notes with file and line references, draft a weekly review from daily notes, and preview file moves in Codex or Claude Code. Manage a LifeOS Markdown vault, or open the current vault in Obsidian Web or Aino Web. Source and docs: https://github.com/quanru/lifeos-skill"
 ---
 
 # LifeOS Core
