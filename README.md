@@ -26,6 +26,12 @@ Cross-check with an installed, trusted LifeOS CLI (`@life-os/cli`). Expect just 
 lifeos tasks todo vault="$PWD" --json
 ```
 
+### Check an agent’s answer against a small file
+
+- [Why did an Obsidian task lose its start time in an AI summary?](examples/task-evidence/clock-text.md)
+- [Does a cancelled Obsidian task count as a completed delivery?](examples/task-evidence/status-symbols.md)
+- [Can an AI close an Obsidian checklist when its subtasks are done?](examples/task-evidence/parent-child.md)
+
 ## How do I review a week of daily notes?
 
 > Read the December 21 and 23 daily notes and the Launch project. Group the evidence into completed work, outstanding replies and next actions. Cite the source for each item. Mark anything unsupported as unknown.

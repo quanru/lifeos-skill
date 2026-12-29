@@ -26,6 +26,14 @@ npx skills add quanru/lifeos-skill -a codex
 lifeos tasks todo vault="$PWD" --json
 ```
 
+### 用一篇小笔记核对助手的答案
+
+以下练习附英文步骤和中文核对说明。
+
+- [排班时间导出时为什么少了起点？](examples/task-evidence/clock-text.md)
+- [取消的任务能算进交付吗？](examples/task-evidence/status-symbols.md)
+- [子任务都打勾了，可以关闭父任务吗？](examples/task-evidence/parent-child.md)
+
 ## 如何用日记做周复盘？
 
 > 阅读练习库中 12 月 21 日和 23 日的日记及 Launch 项目，按已完成、等待回复、下一步分组。每项注明出处，缺少证据就标为未知。
