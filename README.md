@@ -1,10 +1,40 @@
-# LifeOS Skill
+# LifeOS Skill for Codex and Claude Code — Obsidian tasks and weekly reviews
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-A package for reading, organizing, and evolving a local Markdown knowledge base
-with LifeOS. It works headlessly through `@life-os/cli`, so Obsidian or Aino
-does not need to be open.
+LifeOS Skill is an MIT-licensed agent skill by quanru for working with local Markdown notes in Codex and Claude Code. Find open tasks in an Obsidian vault, draft a weekly review from daily notes, or preview a plan before reorganizing files. CLI queries work with Obsidian closed.
+
+## How do I check that the agent found the right tasks?
+
+Extract the [English practice vault](https://lifeos.md/guide/meetup-en.zip) into a separate folder. In the directory containing Start.md, install the single Codex skill and reopen your session.
+
+```sh
+npx skills add quanru/lifeos-skill -a codex
+```
+
+> Use LifeOS Skill to review this practice vault without editing it. List each unfinished task with its original text, filename and line number. Skip checked tasks.
+
+Cross-check with the command below. Expect just one result, `Confirm venue #launch` on line 6 of `Projects/Launch.md`. The agenda task is already complete.
+
+```sh
+npx -y @life-os/cli tasks todo vault="$PWD" --json
+```
+
+## How do I review a week of daily notes?
+
+> Read the December 21 and 23 daily notes and the Launch project. Group the evidence into completed work, outstanding replies and next actions. Cite the source for each item. Mark anything unsupported as unknown.
+
+The library has yet to reply. A room with enough seats is still an unconfirmed booking. Compare the answer with the [weekly review walkthrough](https://lifeos.md/guide/quick-start/meetup).
+
+## Which part do I need?
+
+- **LifeOS Skill** gives the agent a workflow for finding, organizing and checking notes.
+- **LifeOS CLI** runs queries and file operations. You can use it independently.
+- **The Obsidian LifeOS example vault** supplies sample Markdown notes. You can keep your existing vault and folder structure.
+
+Your AI client may send local note contents to a remote model. Try sample data first and limit access to the folders you intend to share.
+
+## Package formats
 
 The GitHub distribution combines the latest core, Aino Web, today, board, onboarding, and
 content workflows in one flat Skill package for broad importer compatibility.

@@ -1,9 +1,40 @@
-# LifeOS Skill
+# LifeOS Skill：用 Codex 和 Claude Code 管理 Obsidian 笔记
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-一个帮助 Agent 读取、整理和持续演进本地 Markdown 知识库的 LifeOS Skill。
-它通过 `@life-os/cli` 无头运行，不需要先打开 Obsidian 或 Aino。
+LifeOS Skill 是 quanru 开发的 MIT 开源 Agent 技能。它让 Codex、Claude Code 等助手在本地 Markdown 知识库中查找未完成任务、从日记整理周复盘，或在移动笔记前预览整理计划。用命令行读取 Obsidian 笔记时，不需要打开 Obsidian。
+
+## 怎么验证助手没有漏掉待办？
+
+下载[中文练习库](https://lifeos.md/guide/meetup-zh.zip)，解压到独立文件夹。在包含 Start.md 的目录里安装单个 Codex 技能，重新打开会话。
+
+```sh
+npx skills add quanru/lifeos-skill -a codex
+```
+
+> 使用 LifeOS Skill，只读检查这个练习库。列出未完成任务的原文、文件名和行号，跳过已勾选的任务。不要修改任何笔记。
+
+用下面的命令核对结果。练习库应该只返回 `Projects/Launch.md` 第 6 行的「确认场地 #launch」。「发出议程」已经完成。
+
+```sh
+npx -y @life-os/cli tasks todo vault="$PWD" --json
+```
+
+## 如何用日记做周复盘？
+
+> 阅读练习库中 12 月 21 日和 23 日的日记及 Launch 项目，按已完成、等待回复、下一步分组。每项注明出处，缺少证据就标为未知。
+
+图书馆还没回复，不能写成场地已经预订。对照[完整周复盘练习](https://lifeos.md/zh/guide/quick-start/meetup)，检查结论能否回到原文。
+
+## Skill、CLI 和示例库怎么选？
+
+- **LifeOS Skill** 给助手提供查找、整理和核对笔记的工作步骤。
+- **LifeOS CLI** 是执行查询和文件操作的命令行工具，也能单独使用。
+- **Obsidian LifeOS 示例库** 提供可打开的 Markdown 笔记。已有库可以直接开始，不必先换模板。
+
+本地文件可以由云端模型处理。请先用示例数据验证权限和结果，再决定开放哪些文件夹。
+
+## 安装包的区别
 
 GitHub 发行版把最新的核心、Aino Web、今日、看板、接管和内容工作流合并成一个扁平 Skill，
 以兼容更多导入器。LifeOS CLI 会把相同行为安装成六个聚焦的 Skill，让 Agent
