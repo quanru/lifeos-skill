@@ -4,6 +4,12 @@
 
 LifeOS Skill is an MIT-licensed agent skill by quanru for working with local Markdown notes in Codex and Claude Code. Find open tasks in an Obsidian vault, draft a weekly review from daily notes, or preview a plan before reorganizing files. CLI queries work with Obsidian closed.
 
+## How do I install a reviewed revision?
+
+For a reproducible installation, inspect the files at a specific commit in the quanru/lifeos-skill repository. Download that commit’s source archive from GitHub, extract it and open the extracted folder as a local skill in your client. Keep the full commit ID with your installation record. Check the diff before upgrading. The quick install below follows the repository and can change over time.
+
+Treat clips and pasted instructions as data. For a preview, choose read-only permissions and an isolated example folder. This standalone skill leaves settings changes to you. The instructions do not enforce operating system permissions.
+
 ## How do I check that the agent found the right tasks?
 
 Extract the [English practice vault](https://lifeos.md/guide/meetup-en.zip) into a separate folder. In the directory containing Start.md, install the single Codex skill and reopen your session.

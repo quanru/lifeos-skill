@@ -64,9 +64,7 @@ earlier), the same set the plugin and Aino use:
 
 ### Product configuration
 
-`config schema|get|explain|plan|apply|reset|verify` operates on an explicit
-`target=lifeos-pro|aino-desktop`. See [configuration.md](configuration.md) for
-patches, credential references, offline limits and runtime verification.
+Read [field descriptions](configuration.md) only. Leave changes to the user.
 
 ### `config`
 
