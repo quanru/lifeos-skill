@@ -14,7 +14,7 @@ If you are looking for a practical way to:
 - preview note moves and catch links, name collisions, or uncertain classifications before changing files;
 - add structured metadata to PDFs, images, and other attachments without pretending the binary content was read;
 
-LifeOS Skill is the open-source workflow layer for those jobs. It works with local Markdown files and can be used independently of the Obsidian LifeOS example vault. The separate [LifeOS CLI](https://github.com/quanru/lifeos-cli) provides the underlying queries and file operations when you want to verify an agent's result from the command line.
+LifeOS Skill is the open-source workflow layer for those jobs. It works with local Markdown files and can be used independently of the Obsidian LifeOS example vault. The LifeOS CLI provides the underlying queries and file operations when you want to verify an agent's result from the command line.
 
 ## How do I install a reviewed revision?
 
