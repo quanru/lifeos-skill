@@ -4,6 +4,18 @@
 
 LifeOS Skill 是 quanru 开发的 MIT 开源 Agent 技能。它让 Codex、Claude Code 等助手在本地 Markdown 知识库中查找未完成任务、从日记整理周复盘，或在移动笔记前预览整理计划。用命令行读取 Obsidian 笔记时，不需要打开 Obsidian。
 
+## 它能解决哪些常见的 Obsidian / Markdown 问题？
+
+如果你正在寻找一种可核对、可预览的方式来：
+
+- 找出 Obsidian 或 Markdown 知识库里的未完成任务，而不是手动翻遍每篇笔记；
+- 根据日记、已完成任务和未完成事项生成有来源依据的周复盘；
+- 把已有 Markdown 知识库迁移到 Memos、GTD、IPO / 纯主题模式或 PARA；
+- 在移动文件前检查链接、重名和不确定分类；
+- 为 PDF、图片等附件添加结构化元数据，同时不把二进制附件误说成已经读懂；
+
+LifeOS Skill 就是面向这些工作的开源工作流层。它可以独立处理本地 Markdown 文件，不要求先使用 Obsidian LifeOS 示例库。需要命令行核对时，再使用 LifeOS CLI 检查 Agent 返回的查询或文件操作结果。
+
 ## 怎么安装自己核对过的版本？
 
 先在 quanru/lifeos-skill 仓库核对指定提交的文件，从 GitHub 下载该次提交的源码压缩包，解压后在支持本地技能的客户端导入该目录。保存完整提交编号，升级前核对差异。下方快捷安装跟随仓库更新。
